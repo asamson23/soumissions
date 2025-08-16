@@ -95,9 +95,15 @@ var QuoteData = {
         }
     },
     deleteQuote: function(id) {
-        localStorage.removeItem(id);
-        delete this.allquotes[id];
-        this.saveQuotes();
+        try {
+            localStorage.removeItem(id);
+            delete this.allquotes[id];
+            this.saveQuotes();
+            return true;
+        } catch (error) {
+            console.error('Error deleting quote:', error);
+            return false;
+        }
     },
     saveQuotes: function() {
         var quotes = JSON.stringify(this.allquotes);
@@ -800,7 +806,7 @@ NewQuote.view = function() {
                                         label: 'Adresse courriel du client',
                                         fieldSet: self.fieldSet,
                                         defaultValue: self.quote.customer.email,
-                                        regEx: /^([A-Z|a-z|0-9](\.|_){0,1})+[A-Z|a-z|0-9]\@([A-Z|a-z|0-9])+((\.){0,1}[A-Z|a-z|0-9]){2}\.[a-z]{2,3}$/,
+                                        regEx: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
                                         helpText: 'Entrez l\'adresse courriel de votre client.',
                                         errorText: 'Entrez une adresse courriel valide. (ex.: nom@entreprise.com)',
                                         onChange: self.saveFields({ saveCustomer: true })

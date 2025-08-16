@@ -76,6 +76,12 @@ var pageWidth = 612,
     lineHeight = 1.15,
     fontSize = 10;
 
+var sanitizeText = function(text) {
+    if (typeof text !== 'string') return '';
+    // Remove HTML tags and potentially dangerous characters
+    return text.replace(/<[^>]*>/g, '').replace(/[<>]/g, '');
+};
+
 var createPDF = function (data) {
     var doc = new jsPDF({
         orientation: 'portrait',
@@ -231,7 +237,7 @@ var createPDF = function (data) {
     y += 2.5;
     fontSize = 8;
     doc.setFontSize(fontSize);
-    var splitText = doc.splitTextToSize(data.notes, pageWidth - margin * 2 - 5);
+    var splitText = doc.splitTextToSize(sanitizeText(data.notes), pageWidth - margin * 2 - 5);
     doc.textEx(splitText, margin + 2.5, y);
     y += (splitText.length + Math.max(0, 5 - splitText.length)) * fontSize * lineHeight;
     doc.setDrawColor(0);
